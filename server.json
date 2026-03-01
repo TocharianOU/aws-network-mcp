@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.TocharianOU/aws-network-mcp",
+  "description": "AWS Network MCP Server for VPC inspection, security group analysis, ENI details, flow log queries, and IP address lookup",
+  "title": "AWS Network",
+  "websiteUrl": "https://github.com/TocharianOU/aws-network-mcp",
+  "repository": {
+    "url": "https://github.com/TocharianOU/aws-network-mcp",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@tocharianou/aws-network-mcp",
+      "version": "1.0.1",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "AWS_ACCESS_KEY_ID", "description": "AWS Access Key ID.", "isRequired": true, "isSecret": false, "format": "string" },
+        { "name": "AWS_SECRET_ACCESS_KEY", "description": "AWS Secret Access Key.", "isRequired": true, "isSecret": true, "format": "string" },
+        { "name": "AWS_DEFAULT_REGION", "description": "Default AWS region (e.g. us-east-1).", "isRequired": true, "format": "string", "default": "us-east-1" },
+        { "name": "AWS_SESSION_TOKEN", "description": "Session Token for temporary credentials. Optional.", "isRequired": false, "isSecret": true, "format": "string" },
+        { "name": "AWS_TIMEOUT", "description": "Request timeout ms (default: 30000).", "isRequired": false, "format": "number" },
+        { "name": "MAX_TOKEN_CALL", "description": "Max tokens per tool call (default: 20000).", "isRequired": false, "format": "number" }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tool": "manual",
+      "version": "1.0.1",
+      "features": {
+        "transport_modes": ["stdio", "http"],
+        "analysis_types": ["list_vpcs", "get_vpc_network_details", "get_vpc_flow_logs", "find_ip_address", "get_eni_details"]
+      }
+    }
+  }
+}

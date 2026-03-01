@@ -1,0 +1,76 @@
+{
+  "name": "@tocharianou/aws-network-mcp",
+  "description": "AWS Network MCP Server – VPC inspection, security group analysis, ENI details, flow log queries, and IP address lookup for security investigations",
+  "version": "1.0.1",
+  "mcpName": "io.github.TocharianOU/aws-network-mcp",
+  "license": "Apache-2.0",
+  "author": "TocharianOU",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "bin": {
+    "aws-network-mcp": "dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TocharianOU/aws-network-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TocharianOU/aws-network-mcp/issues"
+  },
+  "homepage": "https://github.com/TocharianOU/aws-network-mcp#readme",
+  "keywords": [
+    "vpc",
+    "aws",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "security",
+    "network",
+    "cloud-security",
+    "soc",
+    "dfir",
+    "vpc-flow-logs",
+    "security-groups",
+    "aws-security",
+    "claude",
+    "anthropic"
+  ],
+  "files": [
+    "dist",
+    "logos",
+    "LICENSE",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc && shx chmod +x dist/index.js",
+    "prepare": "npm run build",
+    "watch": "tsc --watch",
+    "start": "node dist/index.js",
+    "start:http": "MCP_TRANSPORT=http node dist/index.js",
+    "inspector": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "release": "./scripts/create-release.sh"
+  },
+  "dependencies": {
+    "@aws-sdk/client-ec2": "^3.779.0",
+    "@aws-sdk/client-cloudwatch-logs": "^3.779.0",
+    "tiktoken": "^1.0.7",
+    "@modelcontextprotocol/sdk": "1.23.0",
+    "@types/express": "^5.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "zod": "^3.24.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.15",
+    "shx": "0.4.0",
+    "typescript": "^5.8.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
